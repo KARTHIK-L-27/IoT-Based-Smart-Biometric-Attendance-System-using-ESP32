@@ -1,0 +1,27 @@
+#include <WiFi.h>
+#include <Adafruit_Fingerprint.h>
+
+HardwareSerial mySerial(2);
+Adafruit_Fingerprint finger = Adafruit_Fingerprint(&mySerial);
+
+void setup() {
+  Serial.begin(9600);
+  finger.begin(57600);
+
+  if (finger.verifyPassword()) {
+    Serial.println("Fingerprint sensor ready");
+  }
+}
+
+void loop() {
+  if (finger.getImage() == FINGERPRINT_OK) {
+    if (finger.image2Tz() == FINGERPRINT_OK) {
+      if (finger.fingerFastSearch() == FINGERPRINT_OK) {
+        Serial.println("Attendance Marked");
+      } else {
+        Serial.println("No Match Found");
+      }
+    }
+  }
+  delay(1000);
+}
